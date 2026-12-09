@@ -16,8 +16,10 @@ RUN apt-get -qq update \
 
 USER $NB_UID
 
+# `openjdk=8` alone lets conda take the newest 8.x build. This is the one
+# the last image installed.
 RUN conda create --quiet --yes -n java8 \
-    && mamba install -n java8 --yes openjdk=8 \
+    && mamba install -n java8 --yes openjdk=8.0.514=ha29393d_0 \
     && conda clean -tipy
 
 ENV CPLUS_INCLUDE_PATH=/usr/include/gdal
