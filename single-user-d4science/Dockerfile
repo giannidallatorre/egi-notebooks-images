@@ -44,6 +44,10 @@ RUN pip install --index-url https://download.pytorch.org/whl/cpu \
 # ships 2024.7.0. 1.2.0 is the one that fits the rest of this list, which is
 # pinned to 2020 (`intake==0.6.0`, `hvplot==0.6.0`, `intake-esm==2020.8.15`)
 # and is happier with an older xarray anyway. Measured 2026-11-25.
+#
+# pyxpcm is pinned to the commit the last image used. What was installed
+# is 0.4.2.dev55, 55 commits after the 0.4.2 release, so the commit is the
+# only thing that identifies it.
 RUN pip install --no-cache-dir \
         bicm \
         rdp \
@@ -57,7 +61,7 @@ RUN pip install --no-cache-dir \
         cdlib[C] \
         cython \
         node_conformity \
-        git+https://github.com/obidam/pyxpcm.git \
+        git+https://github.com/obidam/pyxpcm.git@b876c080729e77702f0b097e0db428c147217670 \
         git+https://github.com/geopython/OWSLib.git@0.35.0 \
         argopy==1.2.0 \
         git+https://github.com/guglielmocola/RetweetCascade.git@f96319d0107473715104acceb2ff0925d35dd9e3 \
