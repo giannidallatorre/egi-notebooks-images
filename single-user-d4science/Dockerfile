@@ -23,8 +23,14 @@ RUN conda create --quiet --yes -n java8 \
 ENV CPLUS_INCLUDE_PATH=/usr/include/gdal
 ENV C_INCLUDE_PATH=/usr/include/gdal
 
+# The versions of everything the pip runs below install, read back from the
+# last image that built. Without them pip takes whatever is newest on the day,
+# so two builds of the same commit give two different images.
+COPY constraints.txt /tmp/constraints.txt
+
 # Installing torch explictly to have only CPU version
 RUN pip install --index-url https://download.pytorch.org/whl/cpu \
+	-c /tmp/constraints.txt \
 	torch torchvision torchaudio
 
 
@@ -49,6 +55,7 @@ RUN pip install --index-url https://download.pytorch.org/whl/cpu \
 # is 0.4.2.dev55, 55 commits after the 0.4.2 release, so the commit is the
 # only thing that identifies it.
 RUN pip install --no-cache-dir \
+        -c /tmp/constraints.txt \
         bicm \
         rdp \
         oceans \
@@ -122,6 +129,7 @@ RUN julia --eval 'using Pkg; Pkg.pin("IJulia")' \
 # JupyterLab extensions
 # -------------------------------
 RUN pip install --no-cache-dir \
+    -c /tmp/constraints.txt \
     jupyterlab-topbar \
     jupyterlab-system-monitor
 RUN jupyter labextension disable @jupyterlab/filebrowser-extension:share-file
